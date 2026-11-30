@@ -1,0 +1,57 @@
+split,label,code
+train,review,"requests.get(url, verify=False)"
+train,review,"requests.post(endpoint, verify=False)"
+train,review,"session.request(method, endpoint, verify=False)"
+train,review,"client.get(address, verify=False)"
+train,review,"yaml.load(config, Loader=yaml.Loader)"
+train,review,pickle.loads(buffer)
+train,review,pickle.load(reader)
+train,review,eval(expression)
+train,review,exec(script)
+train,review,el.innerHTML = markup
+train,review,pane.outerHTML = content
+train,review,document.write(message)
+train,review,"subprocess.run(command, shell=True)"
+train,review,"subprocess.call(args, shell=True)"
+train,review,"cursor.execute(f""SELECT name FROM items WHERE id={item}"")"
+train,review,db.execute(query + suffix)
+train,review,"password = ""example-only"""
+train,review,"api_key = ""training-placeholder"""
+train,review,app.run(debug=True)
+train,review,response = hashlib.md5(data)
+train,routine,"requests.get(url, timeout=10)"
+train,routine,"requests.post(endpoint, json=payload)"
+train,routine,"session.get(address, verify=True)"
+train,routine,"client.request(method, endpoint, timeout=5)"
+train,routine,yaml.safe_load(config)
+train,routine,json.loads(buffer)
+train,routine,json.load(reader)
+train,routine,ast.literal_eval(expression)
+train,routine,print(message)
+train,routine,el.textContent = message
+train,routine,pane.replaceChildren(node)
+train,routine,document.createTextNode(content)
+train,routine,"subprocess.run(args, check=True)"
+train,routine,"subprocess.call(argv, shell=False)"
+train,routine,"cursor.execute(""SELECT name FROM items WHERE id=?"", (item,))"
+train,routine,"db.execute(statement, parameters)"
+train,routine,"password = os.environ[""APP_PASSWORD""]"
+train,routine,api_key = settings.read_key()
+train,routine,app.run(debug=False)
+train,routine,digest = hashlib.sha256(data)
+holdout,review,panel.innerHTML = result
+holdout,review,"requests.put(path, data=body, verify=False)"
+holdout,review,pickle.loads(raw_bytes)
+holdout,review,"child = subprocess.Popen(parts, shell=True)"
+holdout,review,"engine.execute(""select "" + fields)"
+holdout,review,document.write(label)
+holdout,review,token = eval(source)
+holdout,review,server.run(debug=True)
+holdout,routine,panel.textContent = result
+holdout,routine,"requests.put(path, data=body, verify=True)"
+holdout,routine,settings = json.loads(raw_bytes)
+holdout,routine,"child = subprocess.Popen(parts, shell=False)"
+holdout,routine,"engine.execute(""select version()"")"
+holdout,routine,document.createTextNode(label)
+holdout,routine,"token = os.environ.get(""ACCESS_TOKEN"")"
+holdout,routine,server.run(debug=False)

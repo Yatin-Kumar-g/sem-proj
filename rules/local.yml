@@ -1,0 +1,8 @@
+rules:
+  - id: dynamic-html
+    languages: [javascript]
+    message: Review dynamic HTML insertion. Prefer a text node for plain text.
+    severity: WARNING
+    pattern: $EL.insertAdjacentHTML($POS, $HTML)
+    metadata:
+      cwe: CWE-79
