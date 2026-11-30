@@ -1,0 +1,8 @@
+.git
+.venv
+node_modules
+data
+.env
+.env.*
+**/__pycache__
+app/static/bundle.js
