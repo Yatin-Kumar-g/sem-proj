@@ -49,7 +49,7 @@ function Access({ enter }) {
           </div>
           <h1>
             Find the risk. <br />
-            Review the fix.
+            <span>Review the fix.</span>
           </h1>
           <p>
             Trace Python and JavaScript findings back to the line of code, then

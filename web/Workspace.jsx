@@ -377,6 +377,7 @@ function Workspace({ user, initial, leave }) {
                         CircleAlert,
                         "High severity",
                         rows.filter((x) => x.severity === "High").length,
+                        "risk-metric",
                       ],
                       [Braces, "Files scanned", Object.keys(scan.files).length],
                       [
@@ -384,8 +385,8 @@ function Workspace({ user, initial, leave }) {
                         "Cleared vs. parent",
                         scan.delta?.cleared ?? "—",
                       ],
-                    ].map(([Icon, label, num]) => (
-                      <div key={label}>
+                    ].map(([Icon, label, num, className]) => (
+                      <div className={className} key={label}>
                         <div>
                           <Icon size={17} />
                           <span>{label}</span>
