@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: neuralforge
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: NF_HTTPS
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
