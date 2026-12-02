@@ -2,6 +2,12 @@
 
 NeuralForge is a source-code review workbench for Python and JavaScript. It takes a snapshot of the files you select, locates patterns worth reviewing, and shows the line, detector evidence, model score, and remediation guidance together. Applying a proposed change creates a new snapshot and reruns the analyzers. The original remains available for comparison.
 
+## Live deployment
+
+[Open NeuralForge](https://neuralforge-92h9.onrender.com/)
+
+The React frontend and FastAPI backend run together on Render as a Docker web service. The deployed app uses Supabase PostgreSQL through the `DATABASE_URL` environment variable configured in Render. The deployment configuration is in [`render.yaml`](render.yaml).
+
 ## Run locally
 
 Install **Python 3.11 or 3.12** and **Node.js 22 or 24**. Clone the repository, open a terminal in its root, then create and activate a Python environment.
@@ -56,7 +62,7 @@ Open **http://127.0.0.1:8000**. Choose **Open demo workspace** for a private sam
 
 ## Architecture and storage
 
-The React frontend is bundled by esbuild and served by FastAPI from the same origin. SQLAlchemy stores accounts, hashed sessions, project ownership, immutable source snapshots, scanner output and review decisions. The service uses SQLite at `data/workspace.db` by default. To use PostgreSQL, create a database and export `DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/DATABASE` before launch. Tables are created at startup. The application needs read and write access to uploaded source in its private database.
+The React frontend is bundled by esbuild and served by FastAPI from the same origin. SQLAlchemy stores accounts, hashed sessions, project ownership, immutable source snapshots, scanner output and review decisions. Local runs use SQLite at `data/workspace.db` by default. To use PostgreSQL locally, create a database and export `DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/DATABASE` before launch. Tables are created at startup. The application needs read and write access to uploaded source in its private database.
 
 | Path | Responsibility |
 | --- | --- |
@@ -72,7 +78,7 @@ The React frontend is bundled by esbuild and served by FastAPI from the same ori
 
 - Upload `.py`, `.js`, `.mjs` or `.cjs` source. Per-scan limits are 80 files, 512 KB combined, 128 KB and 5,000 lines per file, and a 2 MB compressed archive. GitHub import uses a public repository branch. Private repositories can be reviewed through a local source upload.
 - Analysis never imports or runs the submitted program. Bandit and Semgrep receive temporary copies with generated names and trusted scanner configuration. AST limitations, missing tools and incomplete results are visible in coverage. Code from one upload is accessible only to its account in the application.
-- The app is designed for a local, single-reviewer installation. The default server binds to loopback. Before hosting a shared service, add HTTPS, storage quotas, account lifecycle controls, request throttling and isolated scanner workers. Set `NF_HTTPS=1` behind HTTPS to request Secure session cookies. Snapshots contain source and may contain secrets.
+- The local server binds to loopback. The Render service runs behind HTTPS with `NF_HTTPS=1` to enable Secure session cookies. Snapshots contain uploaded source, which may include secrets. A larger shared deployment should add storage quotas, account lifecycle controls, request throttling and isolated scanner workers.
 - The SQL and shell checks identify selected syntax patterns. They do not trace data across files. A cleared finding confirms the selected check no longer matched, not that a program is secure or behaviorally equivalent. Review changes and run the source project's own tests.
 
 ## Verify
